@@ -1,0 +1,134 @@
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    /* Uspořádá kontejnery vertikálně */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FDEBD0, #DC143C);
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #333;
+}
+
+.flashcard-container,
+.add-card-container {
+    text-align: center;
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 550px;
+    margin: 15px 0;
+}
+
+.flashcard {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    margin: 15px auto;
+    perspective: 1000px;
+}
+
+.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #c4c5c7, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-size: 1.1em;
+    box-sizing: border-box;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* Styly pro přidání kartičky */
+.add-card-container h3 {
+    color: #f5617f;
+    margin-bottom: 15px;
+}
+
+.add-card-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    resize: vertical;
+    box-sizing: border-box;
+    min-height: 80px;
+}
+
+#new-answer {
+    min-height: 120px;
+}
+
+/* Tlačítka */
+button {
+    margin: 10px 5px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f5617f;
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    flex-grow: 1;
+    max-width: 200px;
+}
+
+#add-card-btn {
+    width: 100%;
+    max-width: none;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #ec4566;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Kontejner pro tlačítka kvízu */
+.quiz-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Styly pro zprávu o chybě/úspěchu */
+.message-box {
+    background-color: #fce8e8;
+    color: #c00;
+    border: 1px solid #c00;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: none;
+}
